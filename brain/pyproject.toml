@@ -1,0 +1,22 @@
+[project]
+name = "ascend-brain"
+version = "0.0.1"
+description = "Ascend brain sidecar: planner orchestration, model adapters, ASR/TTS glue. Phase 0 ships typed contracts only."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "pydantic==2.14.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "jsonschema==4.26.0",
+    "pytest==9.2.0",
+]
+
+[build-system]
+requires = ["setuptools>=66"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ascend_brain*"]

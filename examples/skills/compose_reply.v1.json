@@ -1,0 +1,68 @@
+{
+  "skill_version": 1,
+  "id": "compose_reply",
+  "name": "Compose a reply in FixtureMail",
+  "version": "1.0.0",
+  "description": "Focus the message body, type the reply, ask before sending, press Send. Compiled from a successful run; replays deterministically with per-step semantic re-validation.",
+  "author": "Ascend examples",
+  "license": "MIT",
+  "targets": ["FixtureMail"],
+  "capabilities": {
+    "ops": ["focus", "type", "ask", "press"],
+    "apps": ["FixtureMail"],
+    "fs_read": [],
+    "fs_write": [],
+    "network": false,
+    "clipboard": false,
+    "max_steps": 10
+  },
+  "params": {
+    "body": {
+      "type": "string",
+      "required": true,
+      "description": "Reply text. Substituted into {{body}} at replay; substitution is typed data and is never re-parsed as instructions."
+    }
+  },
+  "steps": [
+    {
+      "action": {
+        "v": 1,
+        "op": "focus",
+        "target": { "by": "selector", "app": "FixtureMail", "role": "AXTextArea", "name": "Message" }
+      },
+      "expect": {
+        "kind": "present",
+        "selector": { "app": "FixtureMail", "role": "AXTextArea", "name": "Message" }
+      },
+      "on_drift": "replan",
+      "timeout_ms": 5000,
+      "note": "AX focus, pointer never moves"
+    },
+    {
+      "action": { "v": 1, "op": "type", "text": "{{body}}", "clear_first": true },
+      "expect": { "kind": "value_equals", "value": "{{body}}" },
+      "on_drift": "replan",
+      "timeout_ms": 5000
+    },
+    {
+      "action": { "v": 1, "op": "ask", "question": "Send this reply?", "gate": "send" },
+      "on_drift": "abort",
+      "timeout_ms": 30000,
+      "note": "Hard human gate; timeout answer is deny"
+    },
+    {
+      "action": {
+        "v": 1,
+        "op": "press",
+        "target": { "by": "selector", "app": "FixtureMail", "role": "AXButton", "name": "Send" }
+      },
+      "expect": { "kind": "present", "selector": { "app": "FixtureMail", "name": "Sent" } },
+      "on_drift": "abort",
+      "timeout_ms": 5000
+    }
+  ],
+  "provenance": {
+    "created_from_run": "run_demo000001",
+    "recorder_version": "0.0.1"
+  }
+}

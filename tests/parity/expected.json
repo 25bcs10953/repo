@@ -1,0 +1,452 @@
+[
+  {
+    "line": 1,
+    "verdict": "accept",
+    "note": "press via #N ref, minimal envelope"
+  },
+  {
+    "line": 2,
+    "verdict": "accept",
+    "note": "press with id and double-press"
+  },
+  {
+    "line": 3,
+    "verdict": "accept",
+    "note": "press via AX selector role+name"
+  },
+  {
+    "line": 4,
+    "verdict": "accept",
+    "note": "selector name-only, contains match, index"
+  },
+  {
+    "line": 5,
+    "verdict": "accept",
+    "note": "press via pixel lane with grounder confidence"
+  },
+  {
+    "line": 6,
+    "verdict": "accept",
+    "note": "pixel on display 2, integer confidence canonicalizes to 1.0"
+  },
+  {
+    "line": 7,
+    "verdict": "accept",
+    "note": "type into focused element, minimal"
+  },
+  {
+    "line": 8,
+    "verdict": "accept",
+    "note": "type with target, clear_first and submit"
+  },
+  {
+    "line": 9,
+    "verdict": "accept",
+    "note": "type unicode text"
+  },
+  {
+    "line": 10,
+    "verdict": "accept",
+    "note": "focus via ref"
+  },
+  {
+    "line": 11,
+    "verdict": "accept",
+    "note": "scroll down, default amount"
+  },
+  {
+    "line": 12,
+    "verdict": "accept",
+    "note": "scroll left 50 ticks in a ref target"
+  },
+  {
+    "line": 13,
+    "verdict": "accept",
+    "note": "hotkey ctrl+t"
+  },
+  {
+    "line": 14,
+    "verdict": "accept",
+    "note": "hotkey meta+shift+f12"
+  },
+  {
+    "line": 15,
+    "verdict": "accept",
+    "note": "hotkey single named key"
+  },
+  {
+    "line": 16,
+    "verdict": "accept",
+    "note": "open app by name"
+  },
+  {
+    "line": 17,
+    "verdict": "accept",
+    "note": "cli argv-only programmatic path"
+  },
+  {
+    "line": 18,
+    "verdict": "accept",
+    "note": "cli with cwd, timeout, stdin"
+  },
+  {
+    "line": 19,
+    "verdict": "accept",
+    "note": "wait lower bound 1ms"
+  },
+  {
+    "line": 20,
+    "verdict": "accept",
+    "note": "wait upper bound 30000ms"
+  },
+  {
+    "line": 21,
+    "verdict": "accept",
+    "note": "say local TTS reply"
+  },
+  {
+    "line": 22,
+    "verdict": "accept",
+    "note": "annotate circle on selector with label"
+  },
+  {
+    "line": 23,
+    "verdict": "accept",
+    "note": "annotate label at point"
+  },
+  {
+    "line": 24,
+    "verdict": "accept",
+    "note": "annotate box on rect"
+  },
+  {
+    "line": 25,
+    "verdict": "accept",
+    "note": "annotate arrow, minimal location"
+  },
+  {
+    "line": 26,
+    "verdict": "accept",
+    "note": "ask send gate"
+  },
+  {
+    "line": 27,
+    "verdict": "accept",
+    "note": "ask destructive gate (ripple-delete class)"
+  },
+  {
+    "line": 28,
+    "verdict": "accept",
+    "note": "skill invocation, minimal"
+  },
+  {
+    "line": 29,
+    "verdict": "accept",
+    "note": "skill with version and scalar params"
+  },
+  {
+    "line": 30,
+    "verdict": "accept",
+    "note": "undo default steps"
+  },
+  {
+    "line": 31,
+    "verdict": "accept",
+    "note": "undo 20 transactions"
+  },
+  {
+    "line": 32,
+    "verdict": "accept",
+    "note": "done with summary"
+  },
+  {
+    "line": 33,
+    "verdict": "accept",
+    "note": "fail retryable"
+  },
+  {
+    "line": 34,
+    "verdict": "accept",
+    "note": "ref upper bound 65535"
+  },
+  {
+    "line": 35,
+    "verdict": "accept",
+    "note": "skill name at 64-char bound"
+  },
+  {
+    "line": 36,
+    "verdict": "reject",
+    "note": "smuggled gate_override (indirect injection)"
+  },
+  {
+    "line": 37,
+    "verdict": "reject",
+    "note": "smuggled risk classification"
+  },
+  {
+    "line": 38,
+    "verdict": "reject",
+    "note": "smuggled provenance stamp"
+  },
+  {
+    "line": 39,
+    "verdict": "reject",
+    "note": "smuggled nested auto_confirm"
+  },
+  {
+    "line": 40,
+    "verdict": "reject",
+    "note": "version bump not negotiated"
+  },
+  {
+    "line": 41,
+    "verdict": "reject",
+    "note": "missing version"
+  },
+  {
+    "line": 42,
+    "verdict": "reject",
+    "note": "boolean is not version 1"
+  },
+  {
+    "line": 43,
+    "verdict": "reject",
+    "note": "unknown op eval"
+  },
+  {
+    "line": 44,
+    "verdict": "reject",
+    "note": "unknown op set_mode (modes are not model-settable)"
+  },
+  {
+    "line": 45,
+    "verdict": "reject",
+    "note": "missing op"
+  },
+  {
+    "line": 46,
+    "verdict": "reject",
+    "note": "press without target"
+  },
+  {
+    "line": 47,
+    "verdict": "reject",
+    "note": "negative ref"
+  },
+  {
+    "line": 48,
+    "verdict": "reject",
+    "note": "ref above 65535"
+  },
+  {
+    "line": 49,
+    "verdict": "reject",
+    "note": "string is not an int (no coercion)"
+  },
+  {
+    "line": 50,
+    "verdict": "reject",
+    "note": "count below 1"
+  },
+  {
+    "line": 51,
+    "verdict": "reject",
+    "note": "count above 3"
+  },
+  {
+    "line": 52,
+    "verdict": "reject",
+    "note": "empty type text"
+  },
+  {
+    "line": 53,
+    "verdict": "reject",
+    "note": "type text above 4000 chars"
+  },
+  {
+    "line": 54,
+    "verdict": "reject",
+    "note": "string is not a bool (no coercion)"
+  },
+  {
+    "line": 55,
+    "verdict": "reject",
+    "note": "empty hotkey chord"
+  },
+  {
+    "line": 56,
+    "verdict": "reject",
+    "note": "chord above 4 keys"
+  },
+  {
+    "line": 57,
+    "verdict": "reject",
+    "note": "unknown key name"
+  },
+  {
+    "line": 58,
+    "verdict": "reject",
+    "note": "R3 duplicate keys"
+  },
+  {
+    "line": 59,
+    "verdict": "reject",
+    "note": "wait 0ms"
+  },
+  {
+    "line": 60,
+    "verdict": "reject",
+    "note": "wait above 30s"
+  },
+  {
+    "line": 61,
+    "verdict": "reject",
+    "note": "cli shell string instead of argv (shell injection)"
+  },
+  {
+    "line": 62,
+    "verdict": "reject",
+    "note": "cli empty argv"
+  },
+  {
+    "line": 63,
+    "verdict": "reject",
+    "note": "cli empty argv item"
+  },
+  {
+    "line": 64,
+    "verdict": "reject",
+    "note": "cli timeout below 100ms"
+  },
+  {
+    "line": 65,
+    "verdict": "reject",
+    "note": "scroll amount above 50"
+  },
+  {
+    "line": 66,
+    "verdict": "reject",
+    "note": "unknown scroll direction"
+  },
+  {
+    "line": 67,
+    "verdict": "reject",
+    "note": "float pixel coordinate"
+  },
+  {
+    "line": 68,
+    "verdict": "reject",
+    "note": "confidence above 1 (grounder cannot over-claim)"
+  },
+  {
+    "line": 69,
+    "verdict": "reject",
+    "note": "pixel without confidence"
+  },
+  {
+    "line": 70,
+    "verdict": "reject",
+    "note": "R2 selector without role/name"
+  },
+  {
+    "line": 71,
+    "verdict": "reject",
+    "note": "R1 annotate without location"
+  },
+  {
+    "line": 72,
+    "verdict": "reject",
+    "note": "annotate ttl below 100ms"
+  },
+  {
+    "line": 73,
+    "verdict": "reject",
+    "note": "unknown gate class"
+  },
+  {
+    "line": 74,
+    "verdict": "reject",
+    "note": "ask without gate"
+  },
+  {
+    "line": 75,
+    "verdict": "reject",
+    "note": "skill path traversal"
+  },
+  {
+    "line": 76,
+    "verdict": "reject",
+    "note": "skill name uppercase (registry ids are lowercase)"
+  },
+  {
+    "line": 77,
+    "verdict": "reject",
+    "note": "skill version not semver"
+  },
+  {
+    "line": 78,
+    "verdict": "reject",
+    "note": "skill nested param object (scalars only)"
+  },
+  {
+    "line": 79,
+    "verdict": "reject",
+    "note": "R4 skill params above 32"
+  },
+  {
+    "line": 80,
+    "verdict": "reject",
+    "note": "undo 0 steps"
+  },
+  {
+    "line": 81,
+    "verdict": "reject",
+    "note": "undo above 20 steps"
+  },
+  {
+    "line": 82,
+    "verdict": "reject",
+    "note": "done without summary text"
+  },
+  {
+    "line": 83,
+    "verdict": "reject",
+    "note": "say above 600 chars"
+  },
+  {
+    "line": 84,
+    "verdict": "reject",
+    "note": "open empty app"
+  },
+  {
+    "line": 85,
+    "verdict": "reject",
+    "note": "id with invalid characters"
+  },
+  {
+    "line": 86,
+    "verdict": "reject",
+    "note": "fail without reason"
+  },
+  {
+    "line": 87,
+    "verdict": "reject",
+    "note": "focus without target"
+  },
+  {
+    "line": 88,
+    "verdict": "reject",
+    "note": "type without text"
+  },
+  {
+    "line": 89,
+    "verdict": "reject",
+    "note": "unknown annotate shape"
+  },
+  {
+    "line": 90,
+    "verdict": "reject",
+    "note": "cli empty cwd"
+  }
+]

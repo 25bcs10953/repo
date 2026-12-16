@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ascend.dev/schemas/skill/v1.json",
+  "title": "Ascend Compiled Skill v1",
+  "description": "Format for compiled, shareable skills (P1 feature, format designed now so the community registry can exist before the server does). A skill is a deterministic, human-readable sequence of action-grammar steps keyed on AX selectors, plus a capability manifest that bounds what replay may touch. Skills are DATA until installed by the user; installation is an explicit human act. Replay re-validates each step semantically and falls back to the planner on drift. Cross-field rules (steps within capabilities, targets within apps, step count within max_steps, each step action valid under action.v1) are enforced by validate_skill() in brain/ascend_brain/skills.py and by the Rust skill loader in Phase 3.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["skill_version", "id", "name", "version", "targets", "capabilities", "steps"],
+  "properties": {
+    "skill_version": { "type": "integer", "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "description": { "type": "string", "maxLength": 500 },
+    "author": { "type": "string", "maxLength": 120 },
+    "license": { "type": "string", "maxLength": 64 },
+    "targets": {
+      "type": "array", "minItems": 1, "maxItems": 16,
+      "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ops", "apps", "network"],
+      "properties": {
+        "ops": {
+          "type": "array", "minItems": 1, "maxItems": 11, "uniqueItems": true,
+          "items": { "enum": ["press", "type", "focus", "scroll", "hotkey", "open", "cli", "wait", "say", "annotate", "ask"] }
+        },
+        "apps": {
+          "type": "array", "minItems": 1, "maxItems": 16,
+          "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+        },
+        "fs_read": {
+          "type": "array", "maxItems": 32,
+          "items": { "type": "string", "minLength": 1, "maxLength": 4096 }
+        },
+        "fs_write": {
+          "type": "array", "maxItems": 32,
+          "items": { "type": "string", "minLength": 1, "maxLength": 4096 }
+        },
+        "network": { "const": false },
+        "clipboard": { "type": "boolean", "default": false },
+        "max_steps": { "type": "integer", "minimum": 1, "maximum": 200, "default": 100 }
+      },
+      "description": "Hard ceiling for replay. network is const false in v1: compiled skills never touch the network. fs scopes are globs relative to the user's home; empty means no filesystem access. The firewall intersects these with the session grant; a skill can never widen it."
+    },
+    "params": {
+      "type": "object",
+      "maxProperties": 32,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type"],
+        "properties": {
+          "type": { "enum": ["string", "number", "boolean"] },
+          "required": { "type": "boolean", "default": false },
+          "default": {
+            "anyOf": [
+              { "type": "string", "maxLength": 4000 },
+              { "type": "number" },
+              { "type": "boolean" }
+            ]
+          },
+          "description": { "type": "string", "maxLength": 200 }
+        }
+      }
+    },
+    "steps": {
+      "type": "array", "minItems": 1, "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action"],
+        "properties": {
+          "action": {
+            "type": "object",
+            "required": ["v", "op"],
+            "properties": {
+              "v": { "type": "integer", "const": 1 },
+              "op": { "enum": ["press", "type", "focus", "scroll", "hotkey", "open", "cli", "wait", "say", "annotate", "ask"] }
+            },
+            "description": "A full action.v1 object. Envelope checked here; the complete per-step action is validated against action.v1.schema.json by validate_skill() (and by the Rust loader at compile/replay time)."
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind"],
+            "properties": {
+              "kind": { "enum": ["present", "absent", "name_equals", "value_equals"] },
+              "selector": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "app": { "type": "string", "minLength": 1, "maxLength": 200 },
+                  "role": { "type": "string", "minLength": 1, "maxLength": 80 },
+                  "name": { "type": "string", "minLength": 1, "maxLength": 300 }
+                }
+              },
+              "value": { "type": "string", "maxLength": 4000 }
+            },
+            "description": "Semantic postcondition checked after the step. On failure: on_drift decides replan vs abort."
+          },
+          "on_drift": { "enum": ["replan", "abort"], "default": "replan" },
+          "timeout_ms": { "type": "integer", "minimum": 100, "maximum": 30000, "default": 5000 },
+          "note": { "type": "string", "maxLength": 200 }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "created_from_run": { "type": "string", "pattern": "^run_[a-z0-9]{6,40}$" },
+        "recorder_version": { "type": "string", "maxLength": 40 }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algo", "key_id", "sig"],
+      "properties": {
+        "algo": { "const": "ed25519" },
+        "key_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sig": { "type": "string", "pattern": "^[A-Za-z0-9+/]{86}==$" }
+      },
+      "description": "Optional ed25519 signature over the canonical JSON (RFC 8785) of the skill minus this field. Registry trust model lands with the server; unsigned skills install only with an explicit user warning."
+    }
+  }
+}

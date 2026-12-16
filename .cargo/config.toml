@@ -1,0 +1,4 @@
+# Single-job builds: reproducible peak memory on small CI containers (1 GB).
+# On a 16 GB dev machine, override with: CARGO_BUILD_JOBS=8 cargo build
+[build]
+jobs = 1

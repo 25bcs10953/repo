@@ -1,0 +1,20 @@
+[package]
+name = "ascend-contracts"
+description = "Typed action contracts for Ascend: canonical JSON Schema (embedded) + serde types. The only sanctioned path from untrusted JSONL to typed actions."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+jsonschema.workspace = true
+
+[lib]
+name = "ascend_contracts"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ascend-validate"
+path = "src/bin/validate.rs"

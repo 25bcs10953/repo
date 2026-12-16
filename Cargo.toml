@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = ["crates/ascend-contracts"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/ascend-agent/ascend"
+
+[workspace.dependencies]
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+# default-features off: no HTTP/file resolvers, no CLI — the core never fetches
+# remote schemas. The canonical schema is embedded via include_str!.
+jsonschema = { version = "=0.66.1", default-features = false }
+
+# Keep rustc peak RSS small enough for 1 GB CI containers (the jsonschema crate
+# OOM-kills with full debuginfo). Raise debug locally if you need a debugger.
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+debug = 0
+lto = "thin"

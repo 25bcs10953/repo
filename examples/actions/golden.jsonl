@@ -1,0 +1,10 @@
+{"v":1,"op":"open","app":"FixtureMail"}
+{"v":1,"op":"wait","ms":250}
+{"v":1,"op":"focus","target":{"by":"selector","app":"FixtureMail","role":"AXTextArea","name":"Message"}}
+{"v":1,"op":"type","text":"Hi Jev — the draft is ready for review.","target":{"by":"ref","n":12}}
+{"v":1,"op":"annotate","shape":"circle","target":{"by":"selector","app":"FixtureMail","name":"Send"},"label":"I will ask before pressing this","ttl_ms":4000}
+{"v":1,"op":"say","text":"Draft written. Shall I send it?"}
+{"v":1,"op":"ask","question":"Send this email to Jev?","gate":"send"}
+{"v":1,"op":"press","target":{"by":"selector","app":"FixtureMail","role":"AXButton","name":"Send"}}
+{"v":1,"op":"done","summary":"Drafted and sent the message to Jev after confirmation."}
+{"v":1,"op":"undo","steps":1}
